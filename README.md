@@ -1,7 +1,7 @@
 # MedBox QR Generation
 
 The QR module has a FastAPI backend and a separate Vite-served HTML/JavaScript frontend. The backend persists users and QR records in the project's `db.sqlite3` SQLite file. The frontend is plain JavaScript; no React framework is required.
-
+ 
 ## Set up on Windows
 
 From `D:\MedboxQR`:
