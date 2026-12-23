@@ -11,7 +11,7 @@ medbox-dev/
 ├── frontend/                           React + Vite app: voice UI, schedule,
 │                                       library, caregiver dashboard
 ├── run_backend.py / run_backend.sh     Launchers (see "Run it")
-└── .gitignore 
+└── .gitignore  
 ```
 
 ## Prerequisites
