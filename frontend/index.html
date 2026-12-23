@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7f8">
+  <title>MedBox QR</title>
+</head>
+<body>
+  <main id="login-shell" class="page-shell">
+    <section class="login-layout" id="login-panel">
+      <div class="login-showcase">
+        <div class="showcase-label"><span class="showcase-mark">M</span> MEDBOX / PHARMACIST TOOLS</div>
+        <div class="showcase-copy">
+          <p class="eyebrow">A simpler way to prepare QR codes</p>
+          <h1>Generate, scan<br>and label medicines.</h1>
+          <p class="showcase-description">Create print-ready QR codes and attach medicine details to each one.</p>
+          <div class="showcase-features">
+            <div class="showcase-feature">
+              <span class="feature-index">01</span>
+              <div><strong>Generate</strong><small>Set the size and create a unique code.</small></div>
+            </div>
+            <div class="showcase-feature">
+              <span class="feature-index">02</span>
+              <div><strong>Scan</strong><small>Read a code and fill in medicine details.</small></div>
+            </div>
+            <div class="showcase-feature">
+              <span class="feature-index">03</span>
+              <div><strong>Track</strong><small>See and filter every code you made.</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="showcase-footer"><span class="status-dot"></span> Pharmacist access only</div>
+      </div>
+      <section class="login-card" aria-labelledby="login-title">
+        <div class="login-card-mark" aria-hidden="true">QR</div>
+        <p class="eyebrow">Secure workspace</p>
+        <h2 id="login-title">Welcome back</h2>
+        <p class="login-help">Sign in with your pharmacist account to continue.</p>
+        <p class="message message-error" id="login-message" role="alert" hidden></p>
+        <form id="login-form">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" placeholder="Your username" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+          <button class="button button-primary button-wide" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="login-footnote"><span aria-hidden="true">●</span> Your account and saved QR codes are private.</p>
+      </section>
+    </section>
+
+  </main>
+
+  <div class="app" id="app" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="/">MedBox <span>QR</span></a>
+      <nav>
+        <a href="#dashboard" data-page="dashboard">Dashboard</a>
+        <a href="#generate" data-page="generate">Generate</a>
+        <a href="#scan" data-page="scan">Scan</a>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <header class="topbar">
+        <h1 id="page-title">Dashboard</h1>
+        <div class="profile">
+          <button type="button" class="profile-button" id="profile-button" aria-expanded="false">
+            <span class="avatar" id="avatar"></span><span id="signed-in-user"></span>
+          </button>
+          <div class="profile-menu" id="profile-menu" hidden>
+            <strong id="profile-name"></strong>
+            <small>Pharmacist</small>
+            <small id="profile-count"></small>
+            <button class="button button-secondary" id="logout-button" type="button">Log out</button>
+          </div>
+        </div>
+      </header>
+
+      <p class="message message-error" id="app-message" role="alert" hidden></p>
+
+      <section class="page" id="page-dashboard">
+        <div class="stats">
+          <div class="panel"><small>Total QR codes</small><strong id="stat-total">0</strong></div>
+          <div class="panel"><small>Details filled</small><strong id="stat-filled">0</strong></div>
+          <div class="panel"><small>Details pending</small><strong id="stat-pending">0</strong></div>
+        </div>
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>All generated QR codes</h2>
+            <button class="button button-secondary" id="filter-button" type="button" aria-expanded="false">Filter</button>
+          </div>
+          <div class="filters" id="filters" hidden>
+            <label>Search<input id="filter-text" type="search" placeholder="QR ID or medicine name"></label>
+            <label>Details<select id="filter-status"><option value="">All</option><option value="filled">Filled</option><option value="pending">Pending</option></select></label>
+            <label>From<input id="filter-from" type="date"></label>
+            <label>To<input id="filter-to" type="date"></label>
+            <button class="button button-quiet" id="filter-clear" type="button">Clear</button>
+          </div>
+          <div class="record-list" id="dashboard-list"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-generate" hidden>
+        <div class="split">
+          <div class="panel">
+            <h2>Demo QR code</h2>
+            <p class="muted">Preview only. It changes shape with the size you choose.</p>
+            <div class="preview-frame"><img id="demo-preview" alt="Demo QR code preview"></div>
+          </div>
+          <form class="panel" id="generate-form">
+            <h2>Set dimensions</h2>
+            <p class="muted" id="dimension-limits"></p>
+            <div class="presets">
+              <button class="button button-secondary preset-button" type="button" data-size="20">20 × 20 mm</button>
+              <button class="button button-secondary preset-button" type="button" data-size="30">30 × 30 mm</button>
+              <button class="button button-secondary preset-button" type="button" data-size="40">40 × 40 mm</button>
+            </div>
+            <div class="form-row">
+              <label>Width (mm)<input id="width-mm" type="number" min="10" max="200" step="0.01" value="30" required></label>
+              <label>Height (mm)<input id="height-mm" type="number" min="10" max="200" step="0.01" value="30" required></label>
+            </div>
+            <button class="button button-primary button-wide" id="generate-qr" type="submit">Submit</button>
+            <p class="message" id="generate-message" role="status"></p>
+            <div id="new-code"></div>
+          </form>
+        </div>
+        <div class="panel">
+          <h2>Generated codes</h2>
+          <div class="record-list" id="generate-list"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-scan" hidden>
+                  <div class="panel">
+            <h2>Scan a QR code</h2>
+            <p class="muted">Scan a MedBox code to fill in or edit its medicine details.</p>
+            <div class="scan-actions">
+              <button class="button button-primary" id="start-scan" type="button">Start camera scan</button>
+              <button class="button button-secondary" id="upload-scan" type="button">Upload QR image</button>
+              <button class="button button-quiet" id="stop-scan" type="button" hidden>Stop camera</button>
+              <input id="upload-input" type="file" accept="image/*" hidden>
+            </div>
+            <p class="message" id="scan-message" role="status" aria-live="polite"></p>
+            <video id="camera-preview" class="camera-preview" autoplay muted playsinline hidden></video>
+          </div>
+          <div class="panel">
+            <h2>Previous QR codes</h2>
+            <p class="muted">You can also add or edit details from this table.</p>
+            <div class="table-wrap">
+              <table class="qr-table">
+                <thead>
+                  <tr><th scope="col">No.</th><th scope="col">QR</th><th scope="col">QR ID</th><th scope="col">Medicine name</th><th scope="col">Manufacturer</th><th scope="col">Batch number</th><th scope="col">Manufacture date</th><th scope="col">Expiry date</th><th scope="col">Size (mm)</th><th scope="col">Created</th><th scope="col">Actions</th></tr>
+                </thead>
+                <tbody id="scan-list"></tbody>
+              </table>
+            </div>
+          </div>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="medicine-dialog" aria-labelledby="medicine-title">
+    <form id="medicine-form">
+      <h2 id="medicine-title">Medicine details</h2>
+      <p class="muted">QR ID <code id="medicine-qr-id"></code></p>
+      <label>Medicine name<input id="name" name="name" type="text" required maxlength="150"></label>
+      <div class="form-row"><label>Manufacturer<input id="manufacturer" name="manufacturer" type="text" maxlength="150"></label><label>Batch number<input id="batch_number" name="batch_number" type="text" maxlength="60"></label></div>
+      <div class="form-row"><label>Manufacture date<input id="manufacture_date" name="manufacture_date" type="date" ></label><label>Expiry date<input id="expiry_date" name="expiry_date" type="date" ></label></div>
+      <p class="message message-error" id="medicine-message" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button button-quiet" id="medicine-cancel" type="button">Cancel</button>
+        <button class="button button-primary" type="submit">Save details</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>

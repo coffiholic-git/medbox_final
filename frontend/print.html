@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Print QR · MedBox</title>
+</head>
+<body>
+  <main class="print-page">
+    <p class="eyebrow print-instructions">Print at 100% scale; disable “Fit to page” in the print dialog.</p>
+    <p class="message message-error" id="print-message" role="alert" hidden></p>
+    <img class="print-code" id="print-code" alt="QR code for printing" hidden>
+    <p class="print-instructions" id="print-details"></p>
+    <button class="button button-primary print-instructions" id="print-button" type="button" disabled>Print QR code</button>
+  </main>
+  <script type="module" src="/src/print.js"></script>
+</body>
+</html>
